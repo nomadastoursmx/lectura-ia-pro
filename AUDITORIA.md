@@ -5,7 +5,7 @@
 - **Fuente auditada:** `Lectura_AI_Pro_v1.0.0.zip`, SHA-256 `CAD43ED4F64FBC1057E2EDFEEDB3DC03D78D7DACE028E42B8F7B32902D3C9E5D` (2 330 955 bytes, 219 entradas). Se descomprimió en una carpeta de trabajo separada; el ZIP original no se modificó.
 - **Revisión:** lectura de los 17 archivos propios (incluido `index.html`/CSS/Worker/tests), inventario de dependencias vendorizadas (PDF.js 4.10.38, Tesseract.js 5.1.1), y comprobación documental oficial el **21/12/2026**.
 - **Pruebas de la versión nueva:** ver [TEST_RESULTS.md](TEST_RESULTS.md). Las APIs de IA se simularon por HTTP; Tesseract/OCR, PDF.js, IndexedDB, Service Worker y reproducción de audio WAV se ejecutaron localmente de forma real.
-- **No se publicó** el repositorio ni se desplegó el Worker. **No se hicieron cargos ni llamadas reales a IA.**
+- **Publicación:** el repositorio activo es `nomadastoursmx/lectura-ia-pro` (rama `Nomadas-tours`); la página quedó publicada en <https://nomadastoursmx.github.io/lectura-ia-pro/>. El Worker no se desplegó y **no se hicieron cargos ni llamadas reales a IA**.
 
 ## Resumen ejecutivo
 
@@ -74,7 +74,7 @@ No se afirma que estén resueltos:
 - Despliegue real de Cloudflare Worker/KV y prueba a través de la red de Cloudflare.
 - Instalación nativa/prompt de instalación en un dispositivo real; sólo se validaron manifest, SW, scope, iconos y offline en navegadores.
 - Cancelación de OCR real en un proceso de varias páginas; la cancelación TTS sí se probó en interfaz y unidad.
-- Publicación en `nomadastoursmx/lectura-ai-pro`: no autorizada/no realizada.
+- El nombre real del repositorio publicado es `nomadastoursmx/lectura-ia-pro` (no `lectura-ai-pro`); la rama es `Nomadas-tours`. El despliegue inicial sólo contenía archivos raíz y carecía de `vendor/`, por lo que el módulo de entrada fallaba. Se completó el repositorio con todas las subcarpetas y se verificó la página en línea; el detalle está en [TEST_RESULTS.md](TEST_RESULTS.md).
 
 ## Conclusión
 

@@ -4,7 +4,7 @@ PWA personal, local-first y mobile-first para **leer, escuchar y estudiar PDF**.
 
 ![Biblioteca móvil de Lectura AI Pro](docs/capturas/01-biblioteca-movil.png)
 
-> **Estado de entrega:** código y documentación v1.1.0 listos para revisión. **No se publicó ni se sobrescribió ningún repositorio**, no se desplegó el Worker y no se hicieron llamadas reales a APIs de IA ni cargos. El propietario debe autorizar y realizar la publicación.
+> **Estado de entrega:** código v1.1.0 **publicado en GitHub Pages** en <https://nomadastoursmx.github.io/lectura-ia-pro/> (repositorio `nomadastoursmx/lectura-ia-pro`, rama `Nomadas-tours`). El Worker no está desplegado todavía y no se hicieron llamadas reales a APIs de IA ni cargos.
 
 ## Inicio rápido
 
@@ -111,28 +111,30 @@ Detalles, precios de referencia, voces, niveles gratuitos y enlaces oficiales: [
 3. Marca **“Confirmo que mi proyecto Gemini no tiene facturación activada”** sólo si es verdad, o autoriza gasto de forma explícita para esa sesión.
 4. **Guardar ajustes** y **Probar conexión**. Si usas Worker, las claves de proveedor se cargan como secretos en Cloudflare, no en el navegador.
 
-## Publicar en GitHub Pages
+## Despliegue actual en GitHub Pages
 
-El repositorio previsto es `https://github.com/nomadastoursmx/lectura-ai-pro`, pero **no se publicó desde este entorno**.
+**URL correcta:** <https://nomadastoursmx.github.io/lectura-ia-pro/>  
+**Repositorio:** <https://github.com/nomadastoursmx/lectura-ia-pro>  
+**Rama publicada:** `Nomadas-tours`, con Pages sirviendo la raíz de esa rama.
 
-1. Confirma que tienes acceso autorizado al repositorio y que puede ser público (GitHub Pages gratuito requiere repositorio público).
-2. Sube el contenido de esta carpeta (incluidos `.github/`, `.nojekyll`, `.gitignore`, `docs/` y `tests/fixtures/`) a la rama `main`. No subas `node_modules/`, `_site/`, respaldos, PDF privados ni claves.
-3. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. El workflow [Pages](.github/workflows/pages.yml) instala, ejecuta `npm test`, construye `_site` con `scripts/build-pages.mjs` y publica el artefacto. El workflow [Calidad](.github/workflows/ci.yml) ejecuta además Playwright/axe en Ubuntu.
-5. La URL prevista es `https://nomadastoursmx.github.io/lectura-ai-pro/`. Todas las rutas de la app son relativas y funcionan bajo ese subdirectorio; los tests se sirven exactamente en `/lectura-ai-pro/`.
+> El nombre del repositorio publicado es `lectura-ia-pro` (con `ia`), no `lectura-ai-pro`. La URL `/lectura-ai-pro/` devuelve 404. El repositorio vacío `letura-ia-pro` no se usa. Para no romper la URL activa, no cambies el nombre del repositorio sin actualizar también la URL y los marcadores de los usuarios.
 
-Con Git CLI, después de revisar el remoto:
+Para republicar cambios hay que incluir **todo** el contenido de esta carpeta, especialmente las subcarpetas `vendor/`, `icons/`, `docs/`, `tests/`, `scripts/`, `worker/` y `.github/`. Subir sólo los archivos de la raíz deja la página sin `vendor/pdf.mjs`, el módulo de entrada falla y ningún botón funciona. El ZIP raíz de entrega se puede clonar/descomprimir y subir con Git, GitHub Desktop o arrastrando la carpeta completa; no subas `node_modules/`, `_site/`, `test-results/`, `playwright-report/`, respaldos, PDF privados ni claves.
+
+Estado de Pages: actualmente usa el despliegue automático desde la rama `Nomadas-tours` (no requiere Actions). Los workflows [Pages](.github/workflows/pages.yml) y [Calidad](.github/workflows/ci.yml) quedan preparados para `main`/GitHub Actions: si prefieres ese modo, cambia la rama o los disparadores y en **Settings → Pages → Build and deployment** selecciona **GitHub Actions**. El workflow Pages instala, ejecuta `npm test`, construye `_site` con `scripts/build-pages.mjs` y publica el artefacto.
+
+Con Git CLI, clonando el repositorio activo:
 
 ```powershell
-git init
-git add .
-git commit -m "Lectura AI Pro v1.1.0"
-git branch -M main
-git remote add origin https://github.com/nomadastoursmx/lectura-ai-pro.git
-git push -u origin main
+git clone https://github.com/nomadastoursmx/lectura-ia-pro.git
+cd lectura-ia-pro
+# copiar/actualizar el contenido completo de esta carpeta (incluidas subcarpetas)
+git add -A
+git commit -m "Actualizar Lectura AI Pro v1.1.0"
+git push origin Nomadas-tours
 ```
 
-Si el remoto ya existe, clónalo y revisa su contenido antes; no hagas `push --force`.
+No hagas `push --force`. El repositorio previsto originalmente era `nomadastoursmx/lectura-ai-pro`, pero al publicarse se creó con el nombre `lectura-ia-pro`; esta versión documenta el estado real.
 
 ## Instalar en iPhone/iPad
 

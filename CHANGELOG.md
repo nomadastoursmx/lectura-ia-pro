@@ -52,6 +52,11 @@ Todas las fechas son locales de Mexico City. El proyecto sigue versionado semán
 
 - Ver [TEST_RESULTS.md](TEST_RESULTS.md). Las pruebas de IA usan HTTP simulado; no hubo llamadas reales ni cargos. OCR/Tesseract, PDF.js, IndexedDB, Service Worker/offline y audio WAV se ejecutaron localmente.
 
+### Despliegue
+
+- Repositorio real: `nomadastoursmx/lectura-ia-pro`, rama `Nomadas-tours`, publicado en <https://nomadastoursmx.github.io/lectura-ia-pro/>.
+- El primer despliegue sólo contenía archivos de la raíz; faltaban `vendor/`, `icons/`, `docs/`, `tests/`, `scripts/`, `worker/` y `.github/`. `app.js` no podía importar `vendor/pdf.mjs` y ningún botón funcionaba. Se subió el contenido completo, se actualizó la documentación a la URL/rama reales y se verificó la página en línea con Chromium real.
+
 ### Pendiente / no incluido
 
 - Ver [docs/LIMITACIONES.md](docs/LIMITACIONES.md): dispositivo iOS/Android físico, APIs reales con credenciales, despliegue Cloudflare/GitHub, prompt nativo de instalación y cancelación OCR multi-página real.

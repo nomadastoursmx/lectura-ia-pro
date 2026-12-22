@@ -1,0 +1,20 @@
+name = "lectura-ai-pro-api"
+main = "index.js"
+compatibility_date = "2026-12-21"
+[vars]
+ALLOWED_ORIGIN = "https://nomadastoursmx.github.io"
+GEMINI_UNBILLED = "false"
+ALLOW_PAID = "false"
+DAILY_REQUEST_LIMIT = "60"
+RATE_LIMIT_PER_MINUTE = "12"
+UPSTREAM_TIMEOUT_MS = "180000"
+# CUSTOM_BASE_URL = "https://..."
+
+# Límite persistente recomendado (crear el namespace con `npx wrangler kv namespace create RATE_LIMIT`
+# y pegar aquí el id; sin este binding el límite vive en memoria de cada aislante y es de mejor esfuerzo):
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "REEMPLAZA_CON_EL_ID_DE_TU_KV"
+
+# Secretos (NO escribir valores aquí; usar `npx wrangler secret put NOMBRE`):
+# ACCESS_TOKEN, GEMINI_KEY, DEEPSEEK_KEY, CUSTOM_KEY

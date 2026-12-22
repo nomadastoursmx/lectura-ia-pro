@@ -1,7 +1,7 @@
 # Resultados de pruebas · Lectura AI Pro v1.1.0
 
 **Fecha de ejecución:** 21–22 de diciembre de 2026 (America/Mexico_City).  
-**Resultado global de la suite ejecutada:** **39 unitarias + 11 Worker + 12 Playwright en Chromium 390×844 + 6 ejecuciones de humo adicionales en otras resoluciones/navegadores = 68 ejecuciones verdes; 0 fallos.** No se afirma que se hayan ejecutado pruebas reales en iPhone/Android físico ni llamadas reales a APIs de IA.
+**Resultado global de la suite ejecutada:** **39 unitarias + 11 Worker + 12 Playwright en Chromium 390×844 + 6 ejecuciones de humo adicionales en otras resoluciones/navegadores = 68 ejecuciones verdes; 0 fallos.** Además se ejecutó una verificación de humo contra la URL publicada real, con importación de PDF y recarga sin conexión: **PASS**. No se afirma que se hayan ejecutado pruebas reales en iPhone/Android físico ni llamadas reales a APIs de IA.
 
 ## Entorno
 
@@ -30,6 +30,18 @@ Logs completos en [docs/evidencias](docs/evidencias).
 | `npx playwright test smoke.spec.mjs --reporter=line` (7 proyectos) | **PASS · 7/7** en 18.8 s | [e2e-smoke-all.log](docs/evidencias/e2e-smoke-all.log) |
 | `npm run test:e2e` (build + todos los proyectos) | **PASS · 18/18 ejecutadas; 66 omitidas esperadas** en 50.0 s (los escenarios integrales se reservan a Chromium 390; humo corre en los 7 proyectos) | [e2e-all-projects.log](docs/evidencias/e2e-all-projects.log) |
 | `npm audit --audit-level=high` | **0 vulnerabilidades** | [npm-audit.log](docs/evidencias/npm-audit.log) |
+
+### Verificación en vivo de GitHub Pages
+
+**URL real:** <https://nomadastoursmx.github.io/lectura-ia-pro/> (repositorio `nomadastoursmx/lectura-ia-pro`, rama `Nomadas-tours`). El primer commit del usuario sólo contenía archivos de la raíz; faltaban `vendor/pdf.mjs` y demás subcarpetas, así que `app.js` no podía ejecutarse. Se completó el repositorio y Pages redeployó con éxito (run `50990046522`). Después se ejecutó una prueba temporal con Playwright/Chromium real contra la URL publicada:
+
+- `fetch` 200 para `/`, `app.js`, `style.css`, `vendor/pdf.mjs`, `vendor/pdf.worker.mjs`, `sw.js`, `manifest.webmanifest` e iconos.
+- Importación de `normal.pdf` desde Archivos simulada en el navegador real, apertura y extracción de la página 1 con el texto de la fotosíntesis.
+- Service Worker controlando el ámbito `https://nomadastoursmx.github.io/lectura-ia-pro/`, caché `lectura-ai-pro-1.1.0`.
+- `context.setOffline(true)`, recarga, banner sin conexión y lectura del PDF desde IndexedDB/SW: **PASS**.
+- Cero `pageerror`, errores de consola, fallos de red o respuestas HTTP ≥400.
+
+Evidencia: [live-verification.log](docs/evidencias/live-verification.log). No se ejecutaron llamadas a APIs de IA en esta prueba.
 
 ### Desglose unitario (39)
 
@@ -136,7 +148,7 @@ Detalle en [AUDITORIA.md](AUDITORIA.md) y [CHANGELOG.md](CHANGELOG.md).
 - Verificación empírica del esquema TTS vigente (`speech_config` vs `structured_speech_config`): pendiente de una clave real; se cubrió el reintento por HTTP 400 simulado.
 - Instalación nativa desde Safari/Chrome Android, controles reales en pantalla bloqueada, AirPods/Bluetooth y llamadas entrantes: requieren dispositivo físico.
 - Cancelación de OCR real en varias páginas y OCR real de páginas seleccionadas/todo: sólo se probó OCR real de una página y la omisión/alcance en UI. La cancelación/reanudación TTS sí se probó.
-- Publicación GitHub Pages y `wrangler deploy`: no se ejecutaron; no había autorización/acceso. Los workflows y el artefacto local están validados.
+- Publicación GitHub Pages: se completó y verificó en vivo tras corregir el repositorio inicial; `wrangler deploy` (Cloudflare) no se ejecutó porque no hay cuenta/credenciales de Cloudflare autorizadas. El despliegue actual usa Pages desde la rama `Nomadas-tours`; los workflows de Actions quedan preparados para `main`/GitHub Actions.
 - `npm run test:e2e` en un equipo normal ejecuta todos los proyectos; en este entorno Firefox requirió la variable de ruta corta descrita arriba y los procesos Playwright/Node se lanzaron con permiso elevado de sesión por el sandbox.
 
 Lista completa y razones: [docs/LIMITACIONES.md](docs/LIMITACIONES.md).

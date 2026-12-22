@@ -14,6 +14,8 @@ playwright-report/
 test-results/
 coverage/
 *.log
+!docs/evidencias/
+!docs/evidencias/*.log
 .wrangler/
 .cache/
 .tmp-playwright/

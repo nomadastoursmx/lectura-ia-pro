@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "Lectura AI Pro · Leer, escuchar y estudiar",
+  "short_name": "Lectura AI",
+  "description": "Biblioteca de PDF, lector, OCR local, audiolibros, podcasts, estudio y asistente con IA opcional. Funciona sin conexión para el contenido guardado.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f3f0e8",
+  "theme_color": "#143d3b",
+  "categories": ["books", "education", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Biblioteca",
+      "short_name": "Biblioteca",
+      "description": "Abrir tus documentos",
+      "url": "./#library",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Asistente",
+      "short_name": "Asistente",
+      "description": "Preguntar a tus documentos",
+      "url": "./#assistant",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Audio y podcasts",
+      "short_name": "Audio",
+      "description": "Escuchar audiolibros y podcasts",
+      "url": "./#audio",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

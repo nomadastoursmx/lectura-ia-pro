@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="es-MX" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#143d3b" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Lectura AI Pro: lee, escucha y estudia tus PDF en privado. Biblioteca local, OCR, audiolibros y estudio con IA opcional." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Lectura AI" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Lectura AI Pro · Leer, escuchar y aprender</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" href="./icons/favicon-32.png" type="image/png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 19a2 2 0 0 1 2-2h14M8 7h8M8 11h6"/></symbol>
+      <symbol id="i-reader" viewBox="0 0 24 24"><path d="M3 5.5c3-.8 6 0 9 2.2 3-2.2 6-3 9-2.2v13c-3-.8-6 0-9 2.2-3-2.2-6-3-9-2.2v-13Z"/><path d="M12 7.7v13"/></symbol>
+      <symbol id="i-assistant" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+      <symbol id="i-study" viewBox="0 0 24 24"><rect x="4" y="4" width="13" height="16" rx="2"/><path d="M8 8h5M8 12h5M8 16h3M19 8v10a2 2 0 0 1-2 2"/></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/><path d="M19 20c0 1-1.3 1.5-3 1.5"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><path d="M4 12h4M12 12h8"/><circle cx="10" cy="12" r="2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" class="fill"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" class="fill"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M8 9l4-4 4 4M5 20h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4.5-1L20 7.5 16.5 4 5 15.5 4 20ZM14.5 6l3.5 3.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3ZM12 9v5M12 17v.2"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m3 3 18 18M8.5 12.5a5 5 0 0 1 7 0M5 9a10 10 0 0 1 3.2-2M12 19h.2M16 10.8a10 10 0 0 1 3 2.2"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6.1 8.2A7 7 0 0 1 19 12M17.9 15.8A7 7 0 0 1 5 12"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.2M4 12h.2M4 18h.2"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-3 5 5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/></symbol>
+    </svg>
+
+    <header class="app-header">
+      <a class="brand" href="#library" aria-label="Lectura AI Pro, ir a la biblioteca">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M7 11c5-1.4 9.2 0 13 3.6 3.8-3.6 8-5 13-3.6v18.2c-5-1.4-9.2 0-13 3.6-3.8-3.6-8-5-13-3.6V11Z"/><path d="M20 14.6v18.8"/><circle cx="30.5" cy="9.5" r="2.5"/><path d="M30.5 4v2M35.4 6.6l-1.2 1.2"/></svg>
+        </span>
+        <span class="brand-text">Lectura <em>AI</em> Pro<small>Leer · escuchar · aprender</small></span>
+      </a>
+      <div class="header-actions">
+        <span id="netStatus" class="status-pill" title="Estado de la conexión">En línea</span>
+        <button id="installBtn" class="btn ghost small" type="button" hidden>Instalar</button>
+        <button id="theme" class="icon-btn" type="button" aria-label="Cambiar tema visual" title="Cambiar tema">
+          <svg class="icon" aria-hidden="true"><use id="themeIcon" href="#i-sun"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="offlineBanner" class="banner offline" role="status" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-wifi-off"></use></svg>
+      <span>Sin conexión. Puedes leer, escuchar y estudiar lo guardado; las funciones de IA están desactivadas.</span>
+    </div>
+    <div id="updateBanner" class="banner update" role="status" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+      <span>Hay una nueva versión de Lectura AI Pro lista.</span>
+      <button id="reloadUpdate" class="btn small" type="button">Actualizar ahora</button>
+    </div>
+    <div id="jobPanel" class="job-panel" role="status" aria-live="polite" hidden>
+      <div class="job-copy">
+        <strong id="jobTitle">Procesando</strong>
+        <span id="jobDetail"></span>
+      </div>
+      <progress id="jobProgress" max="100" value="0" aria-label="Progreso del trabajo"></progress>
+      <div class="tool-group">
+        <button id="jobToggle" class="btn small primary" type="button">Cancelar</button>
+        <button id="jobDismiss" class="btn small ghost" type="button">Descartar</button>
+      </div>
+    </div>
+
+    <div class="shell">
+      <nav class="app-nav" aria-label="Navegación principal">
+        <button type="button" data-view="library" class="selected" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-library"></use></svg><span>Biblioteca</span>
+        </button>
+        <button type="button" data-view="reader">
+          <svg class="icon" aria-hidden="true"><use href="#i-reader"></use></svg><span>Lector</span>
+        </button>
+        <button type="button" data-view="assistant">
+          <svg class="icon" aria-hidden="true"><use href="#i-assistant"></use></svg><span>Asistente</span>
+        </button>
+        <button type="button" data-view="study">
+          <svg class="icon" aria-hidden="true"><use href="#i-study"></use></svg><span>Estudio</span>
+        </button>
+        <button type="button" data-view="audio">
+          <svg class="icon" aria-hidden="true"><use href="#i-audio"></use></svg><span>Audio</span>
+        </button>
+        <button type="button" data-view="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg><span>Ajustes</span>
+        </button>
+      </nav>
+
+      <main id="main" tabindex="-1">
+        <!-- BIBLIOTECA -->
+        <section id="library" class="view" aria-labelledby="libraryTitle">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Tu colección</p>
+              <h1 id="libraryTitle">Biblioteca</h1>
+              <p class="lede">Lee a tu ritmo. Escucha donde quieras. Todo se queda en este dispositivo.</p>
+            </div>
+            <button id="import" class="btn primary" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Agregar PDF
+            </button>
+            <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden />
+          </div>
+
+          <div class="stats-row" aria-label="Resumen de biblioteca">
+            <div class="stat-card"><span class="stat-label">Documentos</span><strong id="statDocs">0</strong></div>
+            <div class="stat-card"><span class="stat-label">Audiolibros y podcasts</span><strong id="statAudios">0</strong></div>
+            <div class="stat-card"><span class="stat-label">Favoritos</span><strong id="statFavorites">0</strong></div>
+            <div class="stat-card"><span class="stat-label">En lectura</span><strong id="statReading">0</strong></div>
+          </div>
+
+          <div id="importProgress" class="import-progress panel" role="status" aria-live="polite" hidden>
+            <div class="tool-group space-between">
+              <strong id="importProgressText">Preparando importación…</strong>
+              <span id="importProgressCount" class="muted"></span>
+            </div>
+            <progress id="importProgressBar" max="100" value="0"></progress>
+          </div>
+
+          <div class="panel library-controls" aria-label="Buscar y filtrar biblioteca">
+            <label class="search-field">
+              <span class="field-label">Buscar</span>
+              <span class="search-wrap">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input id="search" type="search" placeholder="Título, etiqueta o carpeta…" autocomplete="off" />
+              </span>
+            </label>
+            <label><span class="field-label">Ordenar por</span>
+              <select id="librarySort">
+                <option value="recent">Actividad reciente</option>
+                <option value="name">Nombre A–Z</option>
+                <option value="created">Fecha de importación</option>
+                <option value="progress">Progreso de lectura</option>
+              </select>
+            </label>
+            <label><span class="field-label">Carpeta</span><select id="filterFolder"><option value="">Todas</option></select></label>
+            <label><span class="field-label">Categoría</span><select id="filterCategory"><option value="">Todas</option></select></label>
+            <label><span class="field-label">Etiqueta</span><select id="filterTag"><option value="">Todas</option></select></label>
+            <label class="check filter-check"><input id="filterFavorites" type="checkbox" /> Solo favoritos</label>
+          </div>
+
+          <div class="section-heading">
+            <h2>Mis documentos <span id="count" class="pill">0</span></h2>
+            <button id="clearFilters" class="btn ghost small" type="button" hidden>Limpiar filtros</button>
+          </div>
+          <div id="docs" class="doc-grid"></div>
+
+          <details class="panel activity-panel">
+            <summary>Actividad reciente</summary>
+            <div id="activityList" class="activity-list"></div>
+          </details>
+        </section>
+
+        <!-- LECTOR -->
+        <section id="reader" class="view" aria-labelledby="docTitle" hidden>
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Lector</p>
+              <h1 id="docTitle">Abre un PDF</h1>
+              <p id="docMeta" class="lede">Selecciona un documento de tu biblioteca.</p>
+            </div>
+            <button class="btn ghost" type="button" data-view="library">
+              <svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Biblioteca
+            </button>
+          </div>
+          <div id="readerEmpty" class="empty-state panel">
+            <span class="empty-mark" aria-hidden="true"><svg class="icon"><use href="#i-reader"></use></svg></span>
+            <h2>Tu lector está listo</h2>
+            <p>Abre un PDF desde la biblioteca para verlo, escucharlo y estudiarlo.</p>
+            <button class="btn primary" type="button" data-view="library">Ir a la biblioteca</button>
+          </div>
+          <div id="readerTools" hidden>
+            <div class="panel reader-toolbar">
+              <div class="tool-group nav-pages">
+                <button id="prev" class="icon-btn" type="button" aria-label="Página anterior" title="Página anterior"><svg class="icon"><use href="#i-back"></use></svg></button>
+                <label class="page-jump">Página <input id="pageNum" type="number" min="1" value="1" inputmode="numeric" /> <span>de <span id="pageTotal">0</span></span></label>
+                <button id="next" class="icon-btn" type="button" aria-label="Página siguiente" title="Página siguiente"><svg class="icon"><use href="#i-forward"></use></svg></button>
+              </div>
+              <div class="tool-group zoom-group" aria-label="Zoom del PDF">
+                <button id="zoomOut" class="icon-btn" type="button" aria-label="Reducir zoom">−</button>
+                <span id="zoomLabel" class="zoom-label" aria-live="polite">100%</span>
+                <button id="zoomIn" class="icon-btn" type="button" aria-label="Aumentar zoom">+</button>
+                <button id="zoomFit" class="btn small ghost" type="button">Ajustar</button>
+              </div>
+              <div class="tool-group">
+                <button id="toggleText" class="btn" type="button">Ver PDF</button>
+                <button id="ocrOpen" class="btn" type="button">OCR…</button>
+                <button id="panelToggle" class="btn" type="button" aria-expanded="false" aria-controls="readerPanel">
+                  <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>Índice y búsqueda
+                </button>
+              </div>
+              <label class="check clean-check"><input id="cleanToggle" type="checkbox" checked /> Limpiar texto</label>
+            </div>
+
+            <div id="readerLayout" class="reader-layout">
+              <div class="reader-main">
+                <div class="reader-panel panel">
+                  <div id="pdfStage" class="pdf-stage" hidden>
+                    <div id="pdfCanvasWrap" class="pdf-canvas-wrap" data-zoom="100">
+                      <canvas id="pdfCanvas" aria-label="Página del PDF renderizada"></canvas>
+                    </div>
+                  </div>
+                  <article id="pageText" class="page-text" tabindex="0" aria-label="Texto de la página"></article>
+                  <div id="selectionTools" class="selection-tools" hidden>
+                    <span>Fragmento seleccionado</span>
+                    <button id="readSelection" class="btn small primary" type="button">Leer</button>
+                    <button id="askSelection" class="btn small" type="button">Preguntar a IA</button>
+                    <button id="copySelection" class="btn small ghost" type="button">Copiar</button>
+                  </div>
+                  <p id="pageNotice" class="page-notice" role="status"></p>
+                </div>
+
+                <details class="panel reader-options">
+                  <summary>Voz y narración</summary>
+                  <div class="option-block">
+                    <h3>Lectura gratuita del navegador</h3>
+                    <div class="tool-group">
+                      <button class="btn primary" id="speak" type="button">▶ Leer página</button>
+                      <button class="btn" id="pauseSpeech" type="button">Pausar</button>
+                      <button class="btn" id="stopSpeech" type="button">Detener</button>
+                    </div>
+                    <div class="form-grid three">
+                      <label>Voz local <select id="localVoice"></select></label>
+                      <label>Velocidad <select id="speechRate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+                      <label>Tono <select id="speechPitch"><option value="0.8">Grave</option><option value="1" selected>Natural</option><option value="1.2">Agudo</option></select></label>
+                    </div>
+                    <label class="check"><input id="continuous" type="checkbox" checked /> Continuar automáticamente con la página siguiente</label>
+                    <p class="help">Usa las voces instaladas en tu dispositivo. En iPhone la lectura del sistema puede detenerse al bloquear la pantalla; para segundo plano usa un audiolibro WAV guardado.</p>
+                  </div>
+                  <div class="option-block narration-box">
+                    <h3>Audiolibro natural <span class="badge">Gemini TTS · WAV</span></h3>
+                    <div class="form-grid three">
+                      <label>Desde <input id="from" type="number" min="1" value="1" inputmode="numeric" /></label>
+                      <label>Hasta <input id="to" type="number" min="1" value="1" inputmode="numeric" /></label>
+                      <label>Voz <select id="ttsVoice"><option>Kore</option><option>Puck</option><option>Zephyr</option><option>Charon</option><option>Aoede</option><option>Fenrir</option><option>Leda</option><option>Orus</option></select></label>
+                      <label>Estilo <select id="ttsStyle"><option value="Natural, clara y pausada">Natural</option><option value="Educativo, cercano y bien articulado">Educativo</option><option value="Narrativa expresiva, con ritmo de audiolibro">Narrativa</option><option value="Documental, sereno y preciso">Documental</option></select></label>
+                      <label>Capítulo <select id="ttsChapter" disabled><option value="">Rango manual</option></select></label>
+                    </div>
+                    <p id="ttsEstimate" class="estimate"></p>
+                    <button class="btn primary" id="narrate" type="button" data-requires-network>Generar audiolibro</button>
+                    <p class="help">El audio se genera por segmentos, se guarda en caché y puedes reanudar si se interrumpe. La descarga es WAV; la app no simula MP3.</p>
+                  </div>
+                </details>
+              </div>
+
+              <aside id="readerPanel" class="reader-panel-side panel" aria-label="Panel del documento" hidden>
+                <div class="side-tabs" role="tablist" aria-label="Secciones del documento">
+                  <button type="button" role="tab" data-panel="toc" class="selected" aria-selected="true">Índice</button>
+                  <button type="button" role="tab" data-panel="search" aria-selected="false">Buscar</button>
+                  <button type="button" role="tab" data-panel="marks" aria-selected="false">Marcadores</button>
+                  <button type="button" role="tab" data-panel="thumbs" aria-selected="false">Páginas</button>
+                </div>
+                <div id="sideContent" class="side-content" role="tabpanel"></div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ASISTENTE -->
+        <section id="assistant" class="view" aria-labelledby="assistantTitle" hidden>
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Inteligencia artificial</p>
+              <h1 id="assistantTitle">Asistente de documentos</h1>
+              <p class="lede">Pregunta, resume, compara y estudia con referencias verificables a la página original.</p>
+            </div>
+          </div>
+          <div class="assistant-layout">
+            <aside class="panel assistant-context">
+              <h2>Documentos</h2>
+              <div id="assistantDocs" class="check-list"></div>
+              <p class="help">Puedes combinar varios PDF. Sólo se envían los fragmentos más relevantes, no el documento completo.</p>
+              <hr />
+              <label for="chatHistory">Historial de conversaciones</label>
+              <select id="chatHistory"></select>
+              <div class="tool-group">
+                <button id="newChat" class="btn small" type="button">Nueva conversación</button>
+                <button id="deleteChat" class="btn small ghost" type="button">Eliminar</button>
+              </div>
+            </aside>
+            <div class="assistant-main">
+              <div class="panel quick-actions">
+                <h2>Acciones rápidas</h2>
+                <div class="quick-grid">
+                  <div class="quick-item">
+                    <label>Resumen <select id="summaryLength"><option value="breve">Breve</option><option value="medio">Medio</option><option value="extenso">Extenso</option></select></label>
+                    <button class="btn" type="button" data-action="summary" data-requires-network>Resumir</button>
+                  </div>
+                  <div class="quick-item">
+                    <label>Nivel <select id="explainLevel"><option value="básico">Básico</option><option value="intermedio">Intermedio</option><option value="experto">Experto</option></select></label>
+                    <button class="btn" type="button" data-action="explain" data-requires-network>Explicar</button>
+                  </div>
+                  <div class="quick-item">
+                    <label>Idioma <select id="translateLanguage"><option value="inglés">Inglés</option><option value="francés">Francés</option><option value="portugués">Portugués</option><option value="alemán">Alemán</option><option value="italiano">Italiano</option></select></label>
+                    <button class="btn" type="button" data-action="translate" data-requires-network>Traducir</button>
+                  </div>
+                </div>
+                <div class="tool-group">
+                  <button class="btn small" type="button" data-action="concepts" data-requires-network>Extraer conceptos</button>
+                  <button class="btn small" type="button" data-action="glossary" data-requires-network>Crear glosario</button>
+                  <button class="btn small" type="button" data-action="guide" data-requires-network>Guía de estudio</button>
+                  <button class="btn small" type="button" data-action="compare" data-requires-network>Comparar documentos</button>
+                </div>
+                <p class="help">Las respuestas son orientativas. Las citas de página se comprueban contra las páginas enviadas antes de convertirse en enlaces.</p>
+              </div>
+              <div id="chatLog" class="chat-log" role="log" aria-live="polite" aria-label="Conversación"></div>
+              <form id="chatForm" class="panel chat-form">
+                <label for="question">Pregunta sobre los documentos seleccionados</label>
+                <textarea id="question" rows="3" required placeholder="¿Qué dice el documento sobre…?"></textarea>
+                <div class="tool-group">
+                  <button class="btn primary" id="chatSend" type="submit">Enviar pregunta</button>
+                  <button class="btn ghost" id="chatCancel" type="button" disabled>Detener</button>
+                </div>
+                <p class="help">Antes de enviar texto a un servicio externo se te pedirá confirmación. No envíes documentos confidenciales sin autorización.</p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ESTUDIO -->
+        <section id="study" class="view" aria-labelledby="studyTitle" hidden>
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Aprendizaje activo</p>
+              <h1 id="studyTitle">Modo estudio</h1>
+              <p class="lede">Tarjetas, opción múltiple, verdadero o falso, preguntas abiertas y completar frases. Con repetición espaciada.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <label for="studyDoc">Documento de estudio</label>
+            <select id="studyDoc" class="docSelect"></select>
+          </div>
+          <div id="studyEmpty" class="empty-state panel">
+            <span class="empty-mark" aria-hidden="true"><svg class="icon"><use href="#i-study"></use></svg></span>
+            <h2>Elige un documento</h2>
+            <p>Genera materiales una vez y repásalos sin conexión cuando quieras.</p>
+          </div>
+          <div id="studyContent" hidden>
+            <div class="panel study-overview">
+              <div id="studyStats" class="stats-row"></div>
+              <details id="studyGeneratePanel">
+                <summary>Crear más material con IA</summary>
+                <div class="check-row" role="group" aria-label="Tipos de actividad">
+                  <label class="check"><input id="studyTypeMcq" type="checkbox" checked /> Opción múltiple</label>
+                  <label class="check"><input id="studyTypeTF" type="checkbox" checked /> Verdadero o falso</label>
+                  <label class="check"><input id="studyTypeOpen" type="checkbox" checked /> Pregunta abierta</label>
+                  <label class="check"><input id="studyTypeFill" type="checkbox" /> Completar frase</label>
+                  <label class="check"><input id="studyTypeCard" type="checkbox" checked /> Tarjeta</label>
+                </div>
+                <div class="form-grid three">
+                  <label>Cantidad total <select id="studyCount"><option value="5">5</option><option value="8" selected>8</option><option value="12">12</option><option value="16">16</option><option value="20">20</option></select></label>
+                  <label>Dificultad <select id="studyDifficulty"><option value="fácil">Fácil</option><option value="media" selected>Media</option><option value="difícil">Difícil</option><option value="mixta">Mixta</option></select></label>
+                  <label>Tema específico (opcional) <input id="studyTopic" type="text" placeholder="Ej.: capítulo 2, fórmulas…" /></label>
+                </div>
+                <div class="tool-group">
+                  <button id="studyGenerate" class="btn primary" type="button" data-requires-network>Generar material</button>
+                  <span id="studyGenStatus" class="help" role="status"></span>
+                </div>
+              </details>
+            </div>
+            <div class="panel study-session-panel" id="studySessionPanel">
+              <div class="tool-group">
+                <label>Qué repasar <select id="studyMode"><option value="due">Pendientes / repetición espaciada</option><option value="wrong">Sólo errores</option><option value="all">Todo el material</option></select></label>
+                <label>Cantidad de la sesión <select id="studySessionCount"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option></select></label>
+                <button id="studyStart" class="btn primary" type="button">Comenzar sesión</button>
+                <button id="studyQuit" class="btn ghost" type="button" hidden>Salir de la sesión</button>
+              </div>
+              <p id="studySessionInfo" class="help" role="status"></p>
+              <div id="studySession" class="study-session" aria-live="polite"></div>
+            </div>
+            <details class="panel" id="studyHistoryPanel">
+              <summary>Historial de sesiones</summary>
+              <div id="studyHistory"></div>
+            </details>
+            <details class="panel" id="studyMaterialPanel">
+              <summary>Todo el material guardado</summary>
+              <div id="studyMaterial" class="study-material"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- AUDIO -->
+        <section id="audio" class="view" aria-labelledby="audioTitle" hidden>
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Escucha</p>
+              <h1 id="audioTitle">Audio y podcasts</h1>
+              <p class="lede">Convierte tus documentos en conversaciones naturales y llévalas contigo, incluso sin conexión.</p>
+            </div>
+          </div>
+          <div class="audio-layout">
+            <div class="panel podcast-builder">
+              <h2>Crear un podcast</h2>
+              <label for="podDoc">Documento</label>
+              <select id="podDoc" class="docSelect"></select>
+              <div class="form-grid three">
+                <label>Duración aproximada <select id="podLength"><option value="breve">Breve · ~2 min</option><option value="media" selected>Media · ~5 min</option><option value="larga">Larga · ~9 min</option></select></label>
+                <label>Participantes <select id="podParticipants"><option value="2" selected>Dos voces</option><option value="1">Una voz</option></select></label>
+                <label>Profundidad <select id="podDepth"><option value="introductoria">Introductoria</option><option value="intermedia" selected>Intermedia</option><option value="profunda">Profunda</option></select></label>
+                <label>Estilo <select id="podStyle"><option value="educativo">Educativo</option><option value="conversacional" selected>Conversacional</option><option value="documental">Documental</option></select></label>
+                <label>Idioma <select id="podLanguage"><option value="español">Español</option><option value="inglés">Inglés</option><option value="portugués">Portugués</option><option value="francés">Francés</option></select></label>
+                <label>Temas específicos (opcional) <input id="podTopics" type="text" placeholder="Ej.: capítulo 3, aplicaciones…" /></label>
+                <label>Voz principal <select id="podVoiceA"><option>Kore</option><option>Puck</option><option>Zephyr</option><option>Charon</option><option>Aoede</option></select></label>
+                <label>Voz invitada <select id="podVoiceB"><option>Puck</option><option>Kore</option><option>Fenrir</option><option>Leda</option><option>Orus</option></select></label>
+              </div>
+              <div class="tool-group">
+                <button id="podGenerateScript" class="btn primary" type="button" data-requires-network>Generar guion</button>
+                <label class="inline-label">Regenerar turno <select id="podTurnSelect" disabled><option value="">—</option></select></label>
+                <button id="podRegenerateTurn" class="btn" type="button" data-requires-network disabled>Regenerar segmento</button>
+              </div>
+              <label for="podScriptEditor">Vista previa editable del guion</label>
+              <textarea id="podScriptEditor" rows="11" spellcheck="true" placeholder="Aquí aparecerá el guion. Puedes editarlo antes de generar el audio. Formato: Ana: texto…"></textarea>
+              <div class="tool-group">
+                <button id="podGenerateAudio" class="btn primary" type="button" data-requires-network>Generar audio del guion</button>
+                <button id="podSaveDraft" class="btn ghost" type="button">Guardar borrador</button>
+                <button id="podDownloadTranscript" class="btn" type="button" disabled>Descargar transcripción</button>
+              </div>
+              <p id="podStatus" class="help" role="status"></p>
+              <p class="help">El guion se envía al proveedor de texto elegido; el audio usa Gemini TTS. El resultado se guarda como WAV y se descarga junto a su transcripción.</p>
+            </div>
+            <div class="panel">
+              <div class="section-heading compact">
+                <h2>Mis audios <span id="audioCount" class="pill">0</span></h2>
+                <button id="clearAudioFilter" class="btn ghost small" type="button" hidden>Ver todos</button>
+              </div>
+              <div id="audioList" class="audio-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AJUSTES -->
+        <section id="settings" class="view" aria-labelledby="settingsTitle" hidden>
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">Control personal</p>
+              <h1 id="settingsTitle">Ajustes</h1>
+              <p class="lede">Proveedores, consumo, respaldos y apariencia. Sin cuentas ni telemetría propia.</p>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+            <details class="panel settings-panel" open>
+              <summary>Conexiones de IA</summary>
+              <p class="notice">
+                <strong>Privacidad:</strong> las claves directas y el token del Worker viven sólo en memoria durante esta sesión. No se guardan en IndexedDB, respaldos ni repositorio. Para ocultar las claves del navegador usa el Worker opcional.
+              </p>
+              <div class="form-grid three">
+                <label>Proveedor principal
+                  <select id="provider">
+                    <option value="gemini">Google Gemini</option>
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="custom">Compatible OpenAI</option>
+                  </select>
+                </label>
+                <label>Proveedor secundario
+                  <select id="secondaryProvider">
+                    <option value="">Ninguno</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="custom">Compatible OpenAI</option>
+                  </select>
+                </label>
+                <label>Límite diario local de solicitudes <input id="dailyLimit" type="number" min="1" max="10000" value="30" inputmode="numeric" /></label>
+              </div>
+              <label class="check"><input id="fallback" type="checkbox" checked /> Permitir cambio automático al proveedor secundario o a otro modelo configurado si el principal falla.</label>
+              <label class="check"><input id="freeProject" type="checkbox" /> Confirmo que mi proyecto Gemini no tiene facturación activada (sólo para esta sesión).</label>
+              <label class="check danger-check"><input id="allowPaid" type="checkbox" /> Autorizo solicitudes potencialmente facturables en esta sesión (DeepSeek, personalizados, modelos no verificados y TTS desconocido).</label>
+              <p class="help">El modo gratuito es el predeterminado. Nunca se cambia a un proveedor de pago sin esta autorización. Los límites locales no sustituyen las cuotas, presupuestos ni restricciones de facturación del proveedor.</p>
+
+              <div class="provider-card">
+                <h3>Google Gemini</h3>
+                <div class="form-grid three">
+                  <label>Clave de API (sólo memoria) <input id="geminiKey" type="password" autocomplete="off" placeholder="AIza… o auth key" /></label>
+                  <label>Modelo de texto <input id="geminiModel" list="geminiModels" value="gemini-3.1-flash-lite" autocomplete="off" /></label>
+                  <label>Modelo de texto alternativo <input id="geminiFallback" list="geminiModels" value="gemini-3.8-flash" autocomplete="off" /></label>
+                  <label>Modelo TTS <input id="ttsModel" list="geminiModels" value="gemini-3.8-flash-tts" autocomplete="off" /></label>
+                  <label>Modelo TTS alternativo <input id="ttsFallback" list="geminiModels" value="gemini-3.8-flash-lite-tts" autocomplete="off" /></label>
+                </div>
+                <datalist id="geminiModels"></datalist>
+              </div>
+
+              <div class="provider-card">
+                <h3>DeepSeek</h3>
+                <div class="form-grid three">
+                  <label>Clave de API (sólo memoria) <input id="deepseekKey" type="password" autocomplete="off" /></label>
+                  <label>Modelo <input id="deepseekModel" list="deepseekModels" value="deepseek-flash" autocomplete="off" /></label>
+                  <label>Máximo de tokens de salida <input id="deepseekMaxTokens" type="number" min="64" max="65536" value="8192" inputmode="numeric" /></label>
+                  <label>Modo de razonamiento <select id="deepseekReasoning"><option value="false">Desactivado (respuesta directa)</option><option value="true">Activado</option></select></label>
+                  <label>Esfuerzo de razonamiento <select id="deepseekReasoningEffort"><option value="low">Bajo</option><option value="high" selected>Alto</option><option value="max">Máximo</option></select></label>
+                </div>
+                <datalist id="deepseekModels"><option value="deepseek-flash"></option><option value="deepseek-v4-pro"></option></datalist>
+                <p class="help">DeepSeek es de pago. Activar razonamiento puede aumentar la latencia y los tokens de salida.</p>
+              </div>
+
+              <div class="provider-card">
+                <h3>Proveedor personalizado · API compatible con OpenAI</h3>
+                <div class="form-grid three">
+                  <label>URL base HTTPS <input id="customUrl" type="url" placeholder="https://proveedor.example/v1" autocomplete="off" /></label>
+                  <label>Clave (sólo memoria) <input id="customKey" type="password" autocomplete="off" /></label>
+                  <label>Modelo <input id="customModel" autocomplete="off" /></label>
+                  <label>Máximo de tokens <input id="customMaxTokens" type="number" min="64" max="65536" value="4096" inputmode="numeric" /></label>
+                  <label>Temperatura <input id="customTemperature" type="number" min="0" max="2" step="0.1" value="0.3" inputmode="decimal" /></label>
+                  <label>Tiempo de espera (segundos) <input id="customTimeoutSec" type="number" min="5" max="300" value="90" inputmode="numeric" /></label>
+                  <label>Precio entrada opcional (USD / millón de tokens) <input id="customInputPrice" type="number" min="0" step="0.001" value="0" inputmode="decimal" /></label>
+                  <label>Precio salida opcional (USD / millón de tokens) <input id="customOutputPrice" type="number" min="0" step="0.001" value="0" inputmode="decimal" /></label>
+                </div>
+                <label class="check"><input id="compatibleStreaming" type="checkbox" checked /> Usar streaming SSE en proveedores OpenAI-compatibles cuando lo permitan.</label>
+                <p class="help">Se añade <code>/chat/completions</code> a la URL base. Si el proveedor no permite CORS desde el navegador, usa el Worker con <code>CUSTOM_BASE_URL</code>.</p>
+              </div>
+
+              <div class="provider-card">
+                <h3>Modelos por tarea</h3>
+                <p class="help">Deja "Heredar" para usar la prioridad general. Si eliges otro proveedor o modelo, esa tarea lo intentará primero y podrá usar los respaldos autorizados.</p>
+                <div class="form-grid two" id="taskOverrides">
+                  <fieldset><legend>Chat y traducción</legend>
+                    <label>Proveedor <select data-task-provider="chat"><option value="">Heredar ajustes generales</option><option value="gemini">Google Gemini</option><option value="deepseek">DeepSeek</option><option value="custom">Compatible OpenAI</option></select></label>
+                    <label>Modelo (opcional) <input data-task-model="chat" autocomplete="off" /></label>
+                  </fieldset>
+                  <fieldset><legend>Resúmenes y explicaciones</legend>
+                    <label>Proveedor <select data-task-provider="summary"><option value="">Heredar ajustes generales</option><option value="gemini">Google Gemini</option><option value="deepseek">DeepSeek</option><option value="custom">Compatible OpenAI</option></select></label>
+                    <label>Modelo (opcional) <input data-task-model="summary" autocomplete="off" /></label>
+                  </fieldset>
+                  <fieldset><legend>Material de estudio</legend>
+                    <label>Proveedor <select data-task-provider="study"><option value="">Heredar ajustes generales</option><option value="gemini">Google Gemini</option><option value="deepseek">DeepSeek</option><option value="custom">Compatible OpenAI</option></select></label>
+                    <label>Modelo (opcional) <input data-task-model="study" autocomplete="off" /></label>
+                  </fieldset>
+                  <fieldset><legend>Guion de podcast</legend>
+                    <label>Proveedor <select data-task-provider="podcast"><option value="">Heredar ajustes generales</option><option value="gemini">Google Gemini</option><option value="deepseek">DeepSeek</option><option value="custom">Compatible OpenAI</option></select></label>
+                    <label>Modelo (opcional) <input data-task-model="podcast" autocomplete="off" /></label>
+                  </fieldset>
+                </div>
+              </div>
+
+              <div class="provider-card">
+                <h3>Worker opcional de Cloudflare</h3>
+                <div class="form-grid two">
+                  <label>URL HTTPS del Worker (sin /api) <input id="proxyUrl" type="url" placeholder="https://lectura-ai-pro-api.tu-subdominio.workers.dev" autocomplete="off" /></label>
+                  <label>Token de acceso (sólo memoria) <input id="proxyToken" type="password" autocomplete="off" /></label>
+                </div>
+                <p class="help">Si configuras el Worker, las claves de proveedor se usan sólo como secretos del backend. La URL del Worker y su token tampoco se guardan en disco.</p>
+              </div>
+
+              <div class="tool-group">
+                <button class="btn primary" id="saveSettings" type="button">Guardar ajustes</button>
+                <button class="btn" id="testApi" type="button" data-requires-network>Probar conexión</button>
+                <button class="btn" id="models" type="button" data-requires-network>Detectar modelos Gemini</button>
+              </div>
+              <p id="connectionResult" class="result" role="status"></p>
+            </details>
+
+            <details class="panel settings-panel" open>
+              <summary>Consumo y costos estimados</summary>
+              <p class="notice">El administrador local cuenta solicitudes de red, tokens y aciertos de caché. Los importes son estimaciones con tarifas oficiales consultadas el 21/12/2026 y <strong>no son una factura</strong>. Los límites locales no sustituyen las restricciones de facturación del proveedor.</p>
+              <div id="usageSummary" class="stats-row"></div>
+              <div id="usageBreakdown" class="usage-breakdown"></div>
+              <details>
+                <summary>Historial de consumo</summary>
+                <div class="table-wrap"><table class="data-table"><thead><tr><th>Fecha y hora</th><th>Proveedor / modelo</th><th>Tipo</th><th>Estado</th><th>Entrada</th><th>Salida</th><th>Costo est.</th></tr></thead><tbody id="usageHistory"></tbody></table></div>
+              </details>
+              <div class="tool-group">
+                <button id="clearUsage" class="btn ghost" type="button">Borrar historial de consumo</button>
+                <span id="pricingNote" class="help"></span>
+              </div>
+            </details>
+
+            <details class="panel settings-panel" open>
+              <summary>Apariencia y accesibilidad</summary>
+              <div class="form-grid three">
+                <label>Tema
+                  <select id="themePreference">
+                    <option value="system">Seguir al sistema</option>
+                    <option value="light">Claro</option>
+                    <option value="dark">Oscuro</option>
+                    <option value="reading">Lectura (sepia)</option>
+                  </select>
+                </label>
+                <label class="check"><input id="reduceMotion" type="checkbox" /> Reducir animaciones</label>
+                <label class="check"><input id="continuousAudio" type="checkbox" checked /> Reproducción continua de la lista</label>
+              </div>
+              <p class="help">El tema de lectura usa fondo sepia y texto oscuro para reducir el contraste luminoso. Puedes cambiar de tema con el botón del encabezado.</p>
+            </details>
+
+            <details class="panel settings-panel" open>
+              <summary>Almacenamiento y respaldos</summary>
+              <p class="notice">Los PDF, texto, audios, podcasts, materiales de estudio, conversaciones y preferencias viven en IndexedDB. Las actualizaciones de la app no borran tus documentos. Exporta respaldos con regularidad: iOS puede recuperar espacio y eliminar datos locales.</p>
+              <div class="storage-box">
+                <div class="tool-group space-between"><strong>Espacio utilizado</strong><span id="storageText">Calculando…</span></div>
+                <progress id="storageBar" max="100" value="0" aria-label="Almacenamiento utilizado"></progress>
+                <p id="persistState" class="help"></p>
+              </div>
+              <div class="tool-group">
+                <label class="check"><input id="backupIncludeCache" type="checkbox" /> Incluir caché de IA y TTS en el respaldo (archivos más grandes)</label>
+              </div>
+              <div class="tool-group">
+                <button id="export" class="btn primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Exportar respaldo</button>
+                <button id="restore" class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Importar respaldo</button>
+                <input type="file" id="backupFile" accept=".json,application/json" hidden />
+                <button id="persist" class="btn" type="button">Solicitar almacenamiento persistente</button>
+              </div>
+              <p class="help">El respaldo excluye claves, tokens y permisos de pago. Si tienes PDF muy grandes, exporta con frecuencia y conserva también tus archivos originales.</p>
+              <div class="tool-group">
+                <button id="clearTextCache" class="btn ghost small" type="button">Vaciar caché de texto IA</button>
+                <button id="clearTtsCache" class="btn ghost small" type="button">Vaciar caché de audio TTS</button>
+                <span id="cacheStatus" class="help"></span>
+              </div>
+            </details>
+
+            <details class="panel settings-panel">
+              <summary>Acerca de y límites</summary>
+              <p><strong>Lectura AI Pro v1.1.0</strong> · PWA local-first, sin cuentas ni telemetría propia.</p>
+              <ul class="plain-list">
+                <li>La voz gratuita depende de las voces instaladas y de las limitaciones de Web Speech en cada navegador.</li>
+                <li>En iPhone, la lectura del sistema y el temporizador pueden pausarse al bloquear la pantalla. Los audiolibros WAV guardados usan HTMLAudioElement y Media Session cuando iOS lo permite.</li>
+                <li>La primera vez, OCR descarga su motor e idiomas; el reconocimiento posterior se puede reutilizar. El OCR no envía imágenes a la IA.</li>
+                <li>No se genera MP3: no hay un codificador compatible incluido. Los audiolibros se descargan en WAV.</li>
+                <li>Las tarifas, modelos y disponibilidad de API pueden cambiar. Verifica la documentación oficial antes de un uso intensivo.</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- REPRODUCTOR PERMANENTE -->
+    <footer id="player" class="player" aria-label="Reproductor de audio">
+      <audio id="audioEl" preload="metadata" playsinline></audio>
+      <div class="player-inner">
+        <button id="playToggle" class="player-play" type="button" aria-label="Reproducir" title="Reproducir">
+          <svg class="icon" aria-hidden="true"><use id="playToggleIcon" href="#i-play"></use></svg>
+        </button>
+        <div class="player-title">
+          <b id="playingTitle">Sin audio seleccionado</b>
+          <small id="playingMeta">Elige un audiolibro o podcast</small>
+        </div>
+        <div class="player-progress">
+          <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso del audio" disabled />
+          <div class="time-row"><span id="timeCurrent">0:00</span><span>/</span><span id="timeDuration">0:00</span></div>
+        </div>
+        <div class="player-side-controls">
+          <button id="prevTrack" class="icon-btn" type="button" aria-label="Audio anterior" title="Anterior"><svg class="icon"><use href="#i-back"></use></svg></button>
+          <button id="back15" class="btn small ghost" type="button" aria-label="Retroceder 15 segundos">−15 s</button>
+          <button id="forward15" class="btn small ghost" type="button" aria-label="Avanzar 15 segundos">+15 s</button>
+          <button id="nextTrack" class="icon-btn" type="button" aria-label="Audio siguiente" title="Siguiente"><svg class="icon"><use href="#i-forward"></use></svg></button>
+          <button id="playerExpand" class="btn small" type="button" aria-label="Abrir reproductor ampliado"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- REPRODUCTOR AMPLIADO -->
+    <dialog id="playerSheet" class="modal player-sheet" aria-labelledby="sheetTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div><p class="eyebrow">Reproductor</p><h2 id="sheetTitle">Escucha sin distracciones</h2></div>
+          <button id="playerClose" class="icon-btn" type="button" aria-label="Cerrar reproductor"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div class="player-art" aria-hidden="true"><svg class="icon"><use href="#i-headphones"></use></svg></div>
+        <h3 id="sheetTrackTitle">Sin audio seleccionado</h3>
+        <p id="sheetTrackMeta" class="muted">Elige un audiolibro o podcast de tu biblioteca.</p>
+        <div class="sheet-progress">
+          <input id="seekBarLarge" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso del audio (ampliado)" disabled />
+          <div class="time-row"><span id="timeCurrentLarge">0:00</span><span>/</span><span id="timeDurationLarge">0:00</span></div>
+        </div>
+        <div class="sheet-controls" role="group" aria-label="Controles de reproducción">
+          <button id="back30" class="btn" type="button" aria-label="Retroceder 30 segundos">−30 s</button>
+          <button id="back15Large" class="btn" type="button" aria-label="Retroceder 15 segundos">−15 s</button>
+          <button id="playToggleLarge" class="player-play big" type="button" aria-label="Reproducir"><svg class="icon" aria-hidden="true"><use id="playToggleLargeIcon" href="#i-play"></use></svg></button>
+          <button id="forward15Large" class="btn" type="button" aria-label="Avanzar 15 segundos">+15 s</button>
+          <button id="forward30" class="btn" type="button" aria-label="Avanzar 30 segundos">+30 s</button>
+        </div>
+        <div class="form-grid three">
+          <label>Velocidad <select id="audioRate"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+          <label>Temporizador <select id="sleep"><option value="0">Desactivado</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option></select></label>
+          <label class="check"><input id="focusMode" type="checkbox" /> Modo de controles grandes</label>
+        </div>
+        <p id="sleepRemaining" class="help" role="status"></p>
+        <button id="resumeAudio" class="btn primary" type="button" hidden>Reanudar reproducción</button>
+        <div class="sheet-download"><button id="downloadCurrent" class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Descargar audio</button></div>
+        <div class="playlist-wrap">
+          <h3>Lista de reproducción <span id="playlistCount" class="pill">0</span></h3>
+          <div id="playlist" class="playlist"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- GESTIÓN DE DOCUMENTO -->
+    <dialog id="docDialog" class="modal" aria-labelledby="docDialogTitle">
+      <form id="docForm" class="modal-card" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">Organizar</p><h2 id="docDialogTitle">Detalles del documento</h2></div>
+          <button id="docDialogClose" class="icon-btn" type="button" aria-label="Cerrar"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <input id="docId" type="hidden" />
+        <label>Nombre <input id="docRename" type="text" maxlength="300" required /></label>
+        <div class="form-grid two">
+          <label>Carpeta <input id="docFolder" type="text" maxlength="120" placeholder="Ej.: Trabajo, Universidad…" list="folderOptions" /></label>
+          <label>Categoría <input id="docCategory" type="text" maxlength="120" placeholder="Ej.: Informe, Libro, Apuntes…" list="categoryOptions" /></label>
+        </div>
+        <datalist id="folderOptions"></datalist><datalist id="categoryOptions"></datalist>
+        <label>Etiquetas (separadas por comas) <input id="docTags" type="text" maxlength="400" placeholder="tesis, historia, pendiente" /></label>
+        <label class="check"><input id="docFavorite" type="checkbox" /> Marcar como favorito</label>
+        <div class="modal-actions">
+          <button id="docCancel" class="btn ghost" type="button">Cancelar</button>
+          <button class="btn primary" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- OCR -->
+    <dialog id="ocrDialog" class="modal" aria-labelledby="ocrDialogTitle">
+      <form id="ocrForm" class="modal-card" method="dialog">
+        <div class="modal-head">
+          <div><p class="eyebrow">Reconocimiento de texto</p><h2 id="ocrDialogTitle">OCR en tu dispositivo</h2></div>
+          <button id="ocrClose" class="icon-btn" type="button" aria-label="Cerrar OCR"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <p class="help">Tesseract.js reconoce imágenes localmente. La primera vez descarga el motor y los idiomas; las páginas con OCR válido no se vuelven a procesar salvo que lo pidas.</p>
+        <label>Alcance
+          <select id="ocrScope">
+            <option value="current">Página actual</option>
+            <option value="selected">Páginas seleccionadas</option>
+            <option value="missing">Todo el documento · sólo páginas sin texto</option>
+            <option value="all">Todo el documento · todas las páginas</option>
+          </select>
+        </label>
+        <label id="ocrPagesWrap" hidden>Páginas o rangos <input id="ocrPages" type="text" placeholder="1-5, 8, 12" autocomplete="off" /></label>
+        <label>Idioma
+          <select id="ocrLang"><option value="spa">Español</option><option value="eng">English</option><option value="spa+eng">Español e inglés</option></select>
+        </label>
+        <p id="ocrInfo" class="help"></p>
+        <progress id="ocrProgress" max="100" value="0"></progress>
+        <p id="ocrStatus" class="help" role="status"></p>
+        <div class="modal-actions">
+          <button id="ocrCancel" class="btn ghost" type="button" disabled>Cancelar OCR</button>
+          <button id="ocrStart" class="btn primary" type="button">Iniciar OCR</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RESPALDO -->
+    <dialog id="backupDialog" class="modal" aria-labelledby="backupDialogTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div><p class="eyebrow">Importar respaldo</p><h2 id="backupDialogTitle">Revisar antes de aplicar</h2></div>
+          <button id="backupClose" class="icon-btn" type="button" aria-label="Cerrar"><svg class="icon"><use href="#i-close"></use></svg></button>
+        </div>
+        <div id="backupSummary" class="result"></div>
+        <label>Si un registro ya existe y es distinto
+          <select id="backupMode">
+            <option value="skip">Conservar los datos actuales</option>
+            <option value="overwrite">Usar los datos del respaldo</option>
+            <option value="newest">Usar la revisión más reciente</option>
+          </select>
+        </label>
+        <p class="help">La importación se aplica en una única transacción. Si el archivo no es válido, no se modifica nada.</p>
+        <div class="modal-actions">
+          <button id="backupCancel" class="btn ghost" type="button">Cancelar</button>
+          <button id="backupApply" class="btn primary" type="button">Aplicar respaldo</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

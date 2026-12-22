@@ -1,0 +1,31 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Dependencias, builds y pruebas
+node_modules/
+_site/
+playwright-report/
+test-results/
+coverage/
+*.log
+.wrangler/
+.cache/
+.tmp-playwright/
+.playwright-browsers/
+
+# Respaldos de usuarios y archivos del sistema
+*.zip
+lectura-ai-pro-respaldo-*.json
+backup*.json
+.DS_Store
+Thumbs.db
+
+# Notas privadas
+NOTAS_PRIVADAS.md
+documentos-privados/
